@@ -6,7 +6,7 @@ Maybe you will be interested in our another product, **VoicePIN Flow (Text-Indep
 
 ## Short, static Phrase
 
-Each speakers verifies with a short [Phrase](Basic-concepts#phrase) that is known beforehand (i.e. it is NOT dynamically generated like in Captcha). Based on our experience and analysis of similar products this approach is actually a more safer way to verify your users then a short, dynamic phrase. You may choose any phrase you want, but in order for it to be functional you will first need to collect a large dataset of recordings with that exact phrase that will serve as input for the creation of [Universal Background Model](Basic-concepts#universal-background-model-ubm). You may also count on our experience and let us prepare the data for you. There are many phrases already available to get started right away too, like:
+Each [Speaker](Basic-concepts#speaker) verifies with a short [Phrase](Basic-concepts#phrase) that is known beforehand (i.e. it is NOT dynamically generated like in Captcha). Based on our experience and analysis of similar products this approach is actually a more safer way to verify your users then a short, dynamic phrase. You may choose any phrase you want, but in order for it to be functional you will first need to collect a large dataset of recordings with that exact phrase that will serve as input for the creation of [Universal Background Model](Basic-concepts#universal-background-model-ubm). You may also count on our experience and let us prepare the data for you. There are many phrases already available to get started right away too, like:
 * _Verify me with my VoicePIN_ (English)
 * _Verify me by the way I speak_ (English)
 * _Używam mojego głosu jako klucza_ (Polish)
