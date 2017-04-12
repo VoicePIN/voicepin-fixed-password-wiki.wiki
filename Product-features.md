@@ -1,6 +1,6 @@
 # The features listed below do not meet your needs?
 
-Maybe you will be interested in our another product, VoicePIN Flow (Text-Independent, fluent speech biometric verification). Currently it does not have a public Wiki but do not hesitate to ask about it by e-mailing [support@voicepin.com](mailto:support@voicepin.com).
+Maybe you will be interested in our another product, **VoicePIN Flow (Text-Independent, fluent speech biometric verification)**. Currently it does not have a public Wiki but do not hesitate to ask about it by e-mailing [support@voicepin.com](mailto:support@voicepin.com).
 
 # VoicePIN features
 
