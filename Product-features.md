@@ -17,8 +17,7 @@ Each [Speaker](Basic-concepts#speaker) verifies with a short [Phrase](Basic-conc
 
 ## Checking of audio quality
 
-If a [Speaker](Basic-concepts#speaker) would [enroll](Basic-concepts#enrollment) with recordings of bad quality he could have many issues with getting [verified](Basic-concepts#verification) later on. Moreover, such recordings could make it impossible to extract correct voice characteristics of the Speaker which could result in a successful fraud. In order to protect from such possibilities VoicePIN checks the audio for:
-* distortion
+If a [Speaker](Basic-concepts#speaker) would [enroll](Basic-concepts#enrollment) with recordings of bad quality he could have many issues with getting [verified](Basic-concepts#verification) later on. Moreover, such recordings could make it impossible to extract correct voice characteristics of the Speaker which could result in a successful fraud. In order to protect from such possibilities VoicePIN checks the audio for distortion and any unwanted noise.
 
 ## Checking lexical correctness of spoken [Phrase](Basic-concepts#phrase)
 
