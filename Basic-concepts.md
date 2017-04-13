@@ -38,3 +38,8 @@ Groups the Speakers that are using the same phrase with a unique set of settings
 
 ### Playback Activity Detection (PAD)
 Detection of a replay of previously recorded utterance of a Phrase.
+
+### Adaptation
+An automated process of recreating internal models when new input data is accessible. Adaptation can be split into two distinct operations:
+* Voiceprint Adaptation - recreation of [Speaker Model](#speaker-model) based on data from [verifications](#verification) of a particular [Speaker](#speaker)
+* Password Group Adaptation - recreation of [Password Group](#password-group) based on data from new [Speaker Models](#speaker-model) (i.e. when new speakers enroll)
