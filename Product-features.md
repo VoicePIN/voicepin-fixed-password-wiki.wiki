@@ -29,6 +29,16 @@ VoicePIN is shipped with its own tool — called LexMatch — that is able to ch
 * Frauds are more difficult for an attacker – it is harder to obtain a recording of an exact phrase that any other utterance.
 * You don't have to invest into an additional Automatic Speech Recognition system. Moreover, LexMatch is language independent, whereas ASR systems are usually licensed for each language individually, making it even more expensive and forcing you to perform maintenance work with every addition of a new language.
 
+## Multichannel support
+
+Every voice biometrics verification system's usability is influenced by the change of external factors like the recording device, audio compression, and so on.
+
+As an example you may consider having two environments in which you verify your [Speakers](Basic-concepts#speaker) in order to authorize access to the same system:
+* an IVR – automated Interactive Voice Response system that a Speaker dials into from his private mobile phone
+* a mobile application – software installed on Speakers private mobile phone
+
+Even though in this particular scenario each Speaker records his speech using the same physical device, due to different transmission protocols his voice may be altered in different ways (i.e. he may sound a little bit different due to GSM compression). In order to maximize the verification accuracy it would be best to use different [Speaker Models](Basic-concepts#speaker-model) which would require using a different Speaker Model identifier for each scenario. Instead, with VoicePIN you may use the same [Voiceprint](Basic-concepts#voiceprint) identifier on both platforms, but with a different hardcoded [Channel](Basic-concepts#channel) value on each one.
+
 ## Automatic adaptation to new data
 
 VoicePIN can use the verification and enrollment data to maintain or even improve its accuracy over time:
@@ -44,4 +54,4 @@ One of the main concerns of using voice biometrics is the possibility of replayi
 
 ## No need to store sensitive data
 
-While VoicePIN does allow you to store the recordings for your convenience, it is not necessary at all and can be safely switched off. **None of the features described here rely directly on the past recordings sent to VoicePIN.** Every operation results in saving VoicePIN's own internal representation of voice characteristics, that is specific to the operations they will be used in. For example [verification](Basic-concepts#verification) stores the data extracted from a recording that will be used in [Adaptation](#automatic-adaptation-to-new-data) in a different form than the data that will be used in [Playback Activity Detection](Basic-concepts#playback-activity-detection-pad). Even if an attacker would gain access to this information, it would not enable him to reconstruct the original recording.
+While VoicePIN does allow you to store the recordings for your convenience, it is not necessary at all and can be safely switched off. **None of the features described here rely directly on the past recordings sent to VoicePIN.** Every operation results in saving VoicePIN's own internal representation of voice characteristics, that is specific to the operations they will be used in. For example [verification](Basic-concepts#verification) stores the data extracted from a recording that will be used in [Adaptation](Basic-concepts#adaptation) in a different form than the data that will be used in [Playback Activity Detection](Basic-concepts#playback-activity-detection-pad). Even if an attacker would gain access to this information, it would not enable him to reconstruct the original recording.
