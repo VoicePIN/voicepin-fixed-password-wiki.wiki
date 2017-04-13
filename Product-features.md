@@ -19,7 +19,7 @@ Each [Speaker](Basic-concepts#speaker) verifies with a short [Phrase](Basic-conc
 
 VoicePIN can use a [Phrase](Basic-concepts#phrase) in any language, even a fictional one.
 
-## Checking of audio quality
+## Checking quality of audio
 
 If a [Speaker](Basic-concepts#speaker) would [enroll](Basic-concepts#enrollment) with recordings of bad quality he could have many issues with getting [verified](Basic-concepts#verification) later on. Moreover, such recordings could make it impossible to extract correct voice characteristics of the Speaker, which could result in a successful fraud. In order to protect from such possibilities, VoicePIN checks the audio for distortion and any unwanted noise.
 
