@@ -41,5 +41,5 @@ Detection of a replay of previously recorded utterance of a Phrase.
 
 ### Adaptation
 An automated process of recreating internal models when new input data is accessible. Adaptation can be split into two distinct operations:
-* [Voiceprint](#voiceprint) Adaptation - recreation of [Speaker Model](#speaker-model) based on data from [verifications](#verification) of a particular [Speaker](#speaker)
-* [Password Group](#password-group) Adaptation - recreation of [Universal Background Model](#universal-background-model-ubm) based on data from new [Speaker Models](#speaker-model) (i.e. when new speakers enroll)
+* [Voiceprint](#voiceprint) Adaptation - recreation of [Speaker Model](#speaker-model) based on data from [verifications](#verification) of a particular [Speaker](#speaker).
+* [Password Group](#password-group) Adaptation - recreation of [Universal Background Model](#universal-background-model-ubm) based on data from new [Speaker Models](#speaker-model) (i.e. when new speakers enroll).
