@@ -49,7 +49,7 @@ VoicePIN can use the verification and enrollment data to maintain or even improv
 
 One of the main concerns of using voice biometrics is the possibility of replaying a recording of another user. In order to prevent from such attacks, VoicePIN includes the following features:
 * Every [verification](Basic-concepts#verification) and [enrollment](Basic-concepts#enrollment) stores a Playback-Hash in order to compare it against recordings of subsequent operations, meaning the same recording can't be reused. This algorithm is also resilient against sound file modifications.
-* [Checking of audio quality](#checking-of-audio-quality) has the additional benefit of rejecting playback attempts as their quality is significantly degraded by recording out of hiding, which often implicates a greater distance of the recording device.
+* [Checking quality of audio](#checking-quality-of-audio) has the additional benefit of rejecting playback attempts as their quality is significantly degraded by recording out of hiding, which often implicates a greater distance of the recording device.
 * [Checking the phrase that was spoken](#checking-lexical-correctness-of-spoken-phrase) also helps to protect from these attacks as it is much harder to obtain a recording of the exact phrase used for verification than any other utterance of a particular [Speaker](Basic-concepts#speaker).
 
 ## No need to store sensitive data
