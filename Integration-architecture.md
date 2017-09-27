@@ -6,7 +6,9 @@ Because the decision is made on the clients device, he may alter the code so tha
 
 # VoicePIN behind your back end
 
-In this architecture VoicePIN acts somewhat like a password database and therefore must not be publicly accessible. Most of the workflow remains pretty much the same with the exception for when the user is authenticated.
+In this architecture VoicePIN acts somewhat like a password database and therefore must not be publicly accessible. This workflow is very similar to typical username/password approach making it very easy to understand. However, because in this case VoicePIN must not be publicly accessible and your backend must act as an intermediary between client (e.g. mobile or web application) and VoicePIN, it is necessary to duplicate some of VoicePIN's responsibilities such as accepting audio files and metadata (e.g. voiceprint ID) and passing them to VoicePIN. Look for other architecture models in this guide if you want a faster but more advanced integration.
+
+The API base URL allowing to implement this architecture is https://api.voicepin.com/rest/v1/verifier.
 
 ## Classic username/password session management
 
@@ -43,7 +45,42 @@ Previous authentication schemes also fit well with other systems, where user can
 In the example above, a caller's phone number is mapped to Voiceprint ID, but you may also consider these alternatives:
 * some other VoIP-related ID
 * make the user type his ID using keypad
-* ask user for his name using Automatic Speech Recognition  
+* ask user for his name using Automatic Speech Recognition
 These might be more suitable for users who use multiple phones or who share their phone numbers with the others.
 
 **Enrollment via IVR system could be carried out similarly, although you may also want to first ensure that the legitimate user is on the phone**. For instance, you could require to provide a PIN code that is previously sent to user's e-mail. Otherwise, an attacker could enroll as another user (e.g. with a stolen phone) and log in effortlessly.
+
+# VoicePIN beside your back end
+
+The biggest flaw of having VoicePIN *behind* your back end is the need to create a very similar API in order to handle your sessions in a secure manner. This problem can be addressed in another way which is harder to grasp but requires much less work. Client communicates directly with VoicePIN and uses secret tokens in order to prove the authenticity of exchanged data. This way your backend does not have to mimic the VoicePIN API and it is very easy to confirm that data was not tampered with on client's device. Most of the work can also be done using VoicePIN libraries.
+
+**In this approach it is recommended to only make the public token-aware part of VoicePIN API publicly accessible. HTTPS protocol is mandatory.**
+
+The *public* token-aware API base URL is https://api.voicepin.com/rest/v1/verifierToken/public and constitutes of the following operations:
+* enrollment which accepts a voiceprint token
+* token-protected enrollment status check which accepts a voiceprint token
+* token-protected enrollment reset which accepts a voiceprint token
+* token-protected verification which accepts a verification token and its results may be rechecked on the backend side to remove the risk of an attacker faking them
+
+The *private* token-aware API base URL is https://api.voicepin.com/rest/v1/verifierToken/private and constitutes of the following operations:
+* voiceprint token generation
+* verification token generation
+* verification token validation
+
+## Voice biometrics registration (enrollment)
+
+As in other cases during enrollment we assume that a session exists (i.e. user is logged in and must prove his identity with a session ID or in some other manner so that an attacker won't be able to perform any operations on behalf of another user).
+
+[[images/integration_architecture/client_token_enrollment.png]]
+
+Firstly, client requests your back end in order to obtain a voiceprint token. To prove his identity he presents his session ID (or username/password, etc.) which allows you to determine which user is sending a request. The user's voiceprint is looked up in your database (or created and assigned to this user in case it does not exist yet - i.e. during first enrollment step) and sent to VoicePIN in a voiceprint token creation request. The voiceprint token is returned back to client which then presents it to VoicePIN in an enrollment request. Without voiceprint token an attacker could perform enrollments of other speakers if he had known their voiceprint IDs.
+
+The voiceprint token also allows you to use other operations on a particular voiceprint (e.g. checking enrollment status and resetting enrollment). Each voiceprint token may be used only once. The presented diagram shows only one step of the whole enrollment process which requires at least three recordings until the speaker model may be properly trained. Because a voiceprint token is for one-time use only, when submitting each new recording the whole path shown on the diagram should be repeated.
+
+## Voice biometrics log in (verification)
+
+[[images/integration_architecture/client_token_verification.png]]
+
+Just like in enrollment, client needs a token in order to start verification. This time however it is a verification token. User presents his username which can be mapped to a voiceprint ID which will be related to the token on generation. Verification token is returned to client and passed alongside the recorded audio. You may want to skip checking the verification result data authenticity if the results are negative and present them to the user right away so that he may try again. Otherwise, client tries to create a session in your back end by presenting the verification token. The token is forwarded to VoicePIN's verification token validation and the same verification results that the client received are once again returned but with more details and in a safe manner which allows you to create user's session or reject the request.
+
+**Because each verification needs a token obtained from your server and like in enrollment each may be used only once, you are free to develop any blocking policies on giving the verification tokens out to users who have too many verification attempts as they actually might be an attacker who tries to log into another user.**
