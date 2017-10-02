@@ -50,7 +50,7 @@ These might be more suitable for users who use multiple phones or who share thei
 
 **Enrollment via IVR system could be carried out similarly, although you may also want to first ensure that the legitimate user is on the phone**. For instance, you could require to provide a PIN code that is previously sent to user's e-mail. Otherwise, an attacker could enroll as another user (e.g. with a stolen phone) and log in effortlessly.
 
-# VoicePIN beside your back end
+# VoicePIN beside your back end (AVAILABLE SOON)
 
 The biggest flaw of having VoicePIN *behind* your back end is the need to create a very similar API in order to handle your sessions in a secure manner. This problem can be addressed in another way which is harder to grasp but requires much less work. Client communicates directly with VoicePIN and uses secret tokens in order to prove the authenticity of exchanged data. This way your backend does not have to mimic the VoicePIN API and it is very easy to confirm that data was not tampered with on client's device. Most of the work can also be done using VoicePIN libraries.
 
