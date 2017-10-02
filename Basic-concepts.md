@@ -7,18 +7,18 @@ Process of collecting audio samples from Speaker in order to create (train) his 
 ### Speaker Model
 Voice characteristics (a biometric statistical model of a Speaker's voice represented by a matrix of parameters created on the basis of enrollment recordings) of a particular Speaker in a particular environment. In order to maximize the verification accuracy, a Speaker may have multiple models for different devices, communication channels or types of audio compression that are used because all of these factors may have a significant influence on the recording by altering the real voice of a Speaker in a different ways.
 
+This is an internal concept and does not appear in the API at all. Instead, Voiceprints are present.
+
 ### Verification
 Process of confirming an expected identity by checking an audio sample of a Speaker against his Speaker Model.
 
 ### Channel
 A predefined set of typical combinations of factors that may alter a Speakers voice in different ways (types of recording devices, communication channels or audio compression).
 
-### Voiceprint
-Speaker's voice characteristics, much like a Speaker Model, with the distinction that one Voiceprint may be used across different Channels. As an example you may consider having two environments in which you verify your Speakers to authorize access to the same system:
-* an IVR–automated Interactive Voice Response system that a Speaker dials into from his private mobile phone
-* a mobile application–software installed on Speakers private mobile phone
+Read more on our [Product Features](product-features#multichannel-support) page.
 
-Even though in both scenarios each Speaker records his speech using the same physical device, due to different transmission protocols his voice may be altered in different ways (i.e. he may sound a little bit different due to GSM compression). In order to maximize the verification accuracy it would be best to use different Speaker Models which would require using a different Speaker Model identifier for each scenario. Instead, you may use the same Voiceprint identifier on both platforms but with a different hardcoded Channel on each one.
+### Voiceprint
+Speaker's voice characteristics, much like a Speaker Model, with the distinction that one Voiceprint may be used across different Channels.
 
 Each voiceprint may belong only to one Password Group, therefore allowing one Speaker to use two Phrases would require to create two Voiceprints in different Password Groups.
 
@@ -36,3 +36,12 @@ Groups the Speakers that are using the same phrase with a unique set of settings
 
 ### Playback Activity Detection (PAD)
 Detection of a replay of previously recorded utterance of a Phrase.
+
+Read more on our [Product Features](product-features#playback-activity-detection) page.
+
+### Adaptation
+An automated process of recreating internal models when new input data is accessible. Adaptation can be split into two distinct operations:
+* [Voiceprint](#voiceprint) Adaptation - recreation of [Speaker Model](#speaker-model) based on data from [verifications](#verification) of a particular [Speaker](#speaker).
+* [Password Group](#password-group) Adaptation - recreation of [Universal Background Model](#universal-background-model-ubm) based on data from new [Speaker Models](#speaker-model) (i.e. when new speakers enroll).
+
+Read more on our [Product Features](product-features#automatic-adaptation-to-new-data) page.
