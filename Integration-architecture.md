@@ -57,7 +57,7 @@ The biggest flaw of having VoicePIN *behind* your back end is the need to create
 **In this approach it is recommended to only make the public token-aware part of VoicePIN API publicly accessible. HTTPS protocol is mandatory.**
 
 The *public* token-aware API base URL is https://api.voicepin.com/rest/v1/verifierToken/public and constitutes of the following operations:
-* enrollment which accepts a voiceprint token
+* token-protected enrollment which accepts a voiceprint token
 * token-protected enrollment status check which accepts a voiceprint token
 * token-protected enrollment reset which accepts a voiceprint token
 * token-protected verification which accepts a verification token and its results may be rechecked on the backend side to remove the risk of an attacker faking them
