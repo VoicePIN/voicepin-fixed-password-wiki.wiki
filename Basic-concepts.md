@@ -5,7 +5,7 @@ A person that provides his voice for biometric verification (usually an end-user
 Process of collecting audio samples from Speaker in order to create (train) his Speaker Model.
 
 ### Speaker Model
-Voice characteristics (a biometric statistical model of a Speaker's voice represented by a matrix of parameters created on the basis of enrollment recordings) of a particular Speaker in a particular environment. In order to maximize the verification accuracy, a Speaker may have multiple models for different devices, communication channels or types of audio compression that are used because all of these factors may have a significant influence on the recording by altering the real voice of a Speaker in a different ways.
+Voice characteristics (a biometric statistical model of a Speaker's voice represented by a matrix of parameters created on the basis of enrollment recordings) of a particular Speaker in a particular environment. In order to maximize the verification accuracy, a Speaker may have multiple models for different devices, communication channels or types of audio compression that are used because all of these factors may have a significant influence on the recording by altering the real voice of a Speaker in different ways.
 
 This is an internal concept and does not appear in the API at all. Instead, Voiceprints are present.
 
