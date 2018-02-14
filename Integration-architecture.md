@@ -46,6 +46,7 @@ In the example above, a caller's phone number is mapped to Voiceprint ID, but yo
 * some other VoIP-related ID
 * make the user type his ID using keypad
 * ask user for his name using Automatic Speech Recognition
+
 These might be more suitable for users who use multiple phones or who share their phone numbers with the others.
 
 **Enrollment via IVR system could be carried out similarly, although you may also want to first ensure that the legitimate user is on the phone**. For instance, you could require to provide a PIN code that is previously sent to user's e-mail. Otherwise, an attacker could enroll as another user (e.g. with a stolen phone) and log in effortlessly.
